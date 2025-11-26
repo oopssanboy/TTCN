@@ -1,0 +1,49 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+body {
+    background-color: #f4f6f9; 
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    color: #2c3e50;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav {
+    background-color: #343a40; /* Màu nền tối cho menu */
+    text-align: center; /* Canh giữa các menu item */
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Đổ bóng nhẹ */
+}
+
+/* 4. Các liên kết trong menu */
+nav a {
+    text-decoration: none; /* Bỏ gạch chân */
+    color: #ffffff; /* Chữ màu trắng */
+    padding: 10px 20px;
+    margin: 0 5px;
+    border-radius: 4px; /* Bo tròn góc nhẹ */
+    transition: all 0.3s ease; /* Hiệu ứng chuyển đổi mượt mà */
+    font-weight: 500;
+}
+
+/* 5. Hiệu ứng khi di chuột vào menu (Hover) */
+nav a:hover {
+    background-color: #17a2b8; /* Màu xanh nổi bật khi hover */
+    color: white;
+    transform: translateY(-2px); /* Nhấc nhẹ nút lên */
+}
+
+/* (Tùy chọn) Active state - giả lập nút đang chọn */
+nav a:active {
+    background-color: #138496;
+}

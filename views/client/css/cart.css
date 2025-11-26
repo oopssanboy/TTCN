@@ -1,0 +1,120 @@
+.cart{
+    margin: 25px 25px 25px 100px;
+    position: relative;
+}
+.cart_left{
+    
+    width: 60%;
+    
+}
+.cart_header{
+
+}
+.cart_left_content{
+  
+}
+.cart_left_item{
+    padding: 20px 0; 
+    margin-left: 25px;
+}
+
+.cart_left_item > .cart_row{
+    display: flex;
+    
+    justify-content: space-between;
+} 
+.cart_left_item  .item_cart{
+    display: inline-flex;
+    padding: 10px;
+    width: 80%;
+}
+.cart_left_item img{
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+.cart_left_item_info{
+    width: 100%;
+    margin-left: 20px;
+    
+    align-content: center;
+}
+.cart_left_item_info > p:first-child{
+    font-weight: bold;
+    font-size: 25px;
+}
+.cart_left_item_info > p{
+    
+}
+.cart_left_button{
+    display: flex;
+    text-align: center;
+    align-content: center;
+    align-items: center;
+    width: 20%;
+    
+}
+.cart_left_button > a{
+    width: 100%;
+    font-weight: bold;
+    font-size: 20px;
+    color: red;
+}
+.cart_right{
+    width: 30%;
+    height: 650px;
+    
+    margin-left: 100px;
+    
+}
+.cart_right > .cart_header{
+    text-align: center;
+}
+.cart_right_item{
+    margin: 10px 20px;
+}
+.cart_right > p,h3,form > p,h3,input{
+    margin: 5px; 
+}
+.cart_right_item > p:first-child{
+    font-style: italic;
+    text-decoration: underline;
+}
+.cart_right_item > input{
+    width: 46%;
+    height: 30px;
+    text-align: center;
+}
+.cart_right_item > textarea{
+    height: 200px;
+    width: 100%;
+}
+.pt_thanhtoan img{
+    height: 40px;
+}
+.pt_thanhtoan > span{
+    display: flex;
+    align-items: center;
+    
+}
+.pt_thanhtoan input{
+    transform: scale(1.8);
+}
+.button{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.button > button{
+    height: 50px;
+    width: 150px;
+    background-color: rgb(150, 140, 129);
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 12px;
+    border: 0;
+}
+.button > button:hover{
+    background-color: #5cbbb6c9;
+}

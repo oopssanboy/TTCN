@@ -1,0 +1,117 @@
+.account{
+            margin: 10px 10px 0 10px;
+        }
+        .left{
+            width: 20%;
+            height: 600px;
+            background-color: #566672;
+            margin-bottom: 10px;
+            
+        }
+        .left_top{
+            margin: 10px 10px;
+            display: flex;
+            align-items: center;
+            align-content: center;
+            color: white;
+        }
+        
+        .left_top > img{
+            width: 70px;
+            height: 70px;
+            margin-right: 20px;
+        }
+        .left_content{
+            margin: 10px 20px;
+            
+            
+        }
+        .left a{
+            font-weight: bold;
+            font-size: 20px;
+            display: block;
+            line-height: 50px;
+            transition: all 0.3s ease;
+            
+        }
+        .left a:hover{
+            background-color:#17a2b8;
+    
+        }
+        
+        .left_content  button{
+            width: 150px;
+            height: 50px;
+            border-radius: 16px;
+        }
+        .left_content button:hover{
+            background-color: #17a2b8;
+        }
+        .right{
+            margin-left: 30px;
+            width: 75%;
+            
+            
+        }
+        .right_item{
+            margin: 10px 10px;
+            width: 100%;
+            
+        }
+        .right_item > table{
+            width: 100%;
+            text-align: center;
+        
+        }
+        .tittle_table {
+            background-color: #5cbbb6c9;
+            height: 50px;
+            font-size: 20px;
+
+        }
+        .tittle_table > th{
+            width: 16%;
+        }
+        .right_item a:hover{
+            color: white;
+        }
+        .a_del:hover{
+            background-color: red;
+        }
+        .info > td > p{
+            font-size: 18px;
+        }
+        .right h1{
+            font-size: 50px;
+            margin-left:10px;
+            margin-top:10px;
+           
+        }
+        .right > p{
+            margin: 30px 0 20px 60px;
+            
+        }
+        .right_input{
+            margin: 10px 30px;
+        }
+        .right_input > p {
+            font-weight: bold;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .right_input > input {
+            height: 30px;
+            width: 400px;
+            margin: 10px 0;
+        }
+        .right_input > button{
+            font-weight: bold;
+            height: 40px;
+            width: 150px;
+            font-size: 16px;
+            margin: 10px 0 10px 110px;
+            border: 0;
+            border-radius: 12px;
+            background-color: rgb(99, 153, 99);
+        }
+        
