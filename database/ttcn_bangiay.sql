@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th10 17, 2025 lúc 07:54 PM
+-- Thời gian đã tạo: Th10 30, 2025 lúc 05:44 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Cơ sở dữ liệu: `ttcn_bangiay`
 --
+CREATE DATABASE IF NOT EXISTS `ttcn_bangiay` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `ttcn_bangiay`;
 
 -- --------------------------------------------------------
 
@@ -28,18 +30,21 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `admin` (
+  `ma_ad` int(11) NOT NULL,
+  `ten_ad` varchar(255) NOT NULL,
   `username` varchar(255) DEFAULT NULL,
   `password` varchar(255) DEFAULT NULL,
   `email` varchar(255) DEFAULT NULL,
-  `phone` varchar(20) DEFAULT NULL
+  `sdt` varchar(20) DEFAULT NULL,
+  `dia_chi` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `admin`
 --
 
-INSERT INTO `admin` (`username`, `password`, `email`, `phone`) VALUES
-('quan', 'root', '', '');
+INSERT INTO `admin` (`ma_ad`, `ten_ad`, `username`, `password`, `email`, `sdt`, `dia_chi`) VALUES
+(1, 'admin_quan', 'quan', 'root', 'dh52201285@student.stu.edu.vn', '0123456789', '180 cao lo');
 
 -- --------------------------------------------------------
 
@@ -81,6 +86,14 @@ CREATE TABLE `cart` (
   `soluong` int(11) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `cart`
+--
+
+INSERT INTO `cart` (`ma_cart`, `ma_kh`, `ma_sp`, `size`, `loai_mau`, `soluong`) VALUES
+(75, 3, 3, 'S', 'Trắng', 1),
+(76, 3, 2, 'S', 'Xanh', 2);
+
 -- --------------------------------------------------------
 
 --
@@ -97,12 +110,12 @@ CREATE TABLE `category` (
 --
 
 INSERT INTO `category` (`ma_danhmuc`, `ten_danhmuc`) VALUES
-(1, 'Giày Sneakers'),
-(2, 'Giày Nam'),
-(3, 'Giày Nữ'),
-(4, 'Giày Da'),
+(1, 'Sneakers'),
+(2, 'Cao Gót'),
+(3, 'Boot'),
 (5, 'Sandal'),
-(6, 'Giày Tây');
+(6, 'Tây'),
+(8, 'Da');
 
 -- --------------------------------------------------------
 
@@ -123,41 +136,41 @@ CREATE TABLE `dacdiem_sp` (
 --
 
 INSERT INTO `dacdiem_sp` (`ma_dacdiem`, `loai_mau`, `soluong_tonkho`, `ma_sp`, `size`) VALUES
-(1, 'Trắng', 50, 1, 'M'),
-(2, 'Đỏ', 30, 1, 'L'),
-(4, 'Trắng', 60, 2, 'L'),
-(5, 'Đen', 40, 2, 'M'),
-(6, 'Xanh', 25, 2, 'S'),
-(7, 'Đen', 70, 3, 'M'),
-(8, 'Đen', 55, 3, 'L'),
-(9, 'Trắng', 40, 3, 'S'),
-(10, 'Đen', 80, 4, 'M'),
-(11, 'Trắng', 20, 4, 'L'),
-(12, 'Đen', 50, 4, 'S'),
-(13, 'Đỏ/Trắng', 35, 5, 'M'),
-(14, 'Đỏ/Trắng', 15, 5, 'L'),
-(15, 'Đen', 20, 5, 'S'),
-(16, 'Xám', 45, 6, 'M'),
-(17, 'Đen', 30, 6, 'L'),
-(18, 'Xám', 18, 6, 'S'),
-(19, 'Trắng/Xanh', 55, 7, 'M'),
-(20, 'Trắng/Đen', 42, 7, 'L'),
-(21, 'Trắng/Xanh', 25, 7, 'S'),
-(22, 'Xanh Navy', 65, 8, 'M'),
-(23, 'Đen', 45, 8, 'L'),
-(24, 'Xanh Navy', 30, 8, 'S'),
-(25, 'Xanh', 30, 9, 'M'),
-(26, 'Đen', 22, 9, 'L'),
-(27, 'Xanh', 10, 9, 'S'),
-(28, 'Đen', 90, 10, 'M'),
-(29, 'Đen', 70, 10, 'L'),
-(30, 'Xám', 50, 10, 'S'),
-(31, 'Xanh', 100, 11, 'M'),
-(32, 'Xanh', 80, 11, 'L'),
-(33, 'Đỏ', 60, 11, 'S'),
-(34, 'Trắng', 75, 12, 'M'),
-(35, 'Đen', 65, 12, 'L'),
-(36, 'Trắng', 50, 12, 'S');
+(1, 'Trắng', 50, 1, '39'),
+(2, 'Đỏ', 32, 1, '40'),
+(4, 'Trắng', 60, 2, '40'),
+(5, 'Đen', 40, 2, '39'),
+(6, 'Xanh', 20, 2, '38'),
+(7, 'Đen', 70, 3, '39'),
+(8, 'Đen', 55, 3, '40'),
+(9, 'Trắng', 37, 3, '38'),
+(10, 'Đen', 80, 4, '39'),
+(11, 'Trắng', 20, 4, '40'),
+(12, 'Đen', 50, 4, '38'),
+(13, 'Đỏ/Trắng', 35, 5, '39'),
+(14, 'Đỏ/Trắng', 15, 5, '40'),
+(15, 'Đen', 22, 5, '38'),
+(16, 'Xám', 45, 6, '39'),
+(17, 'Đen', 30, 6, '40'),
+(18, 'Xám', 18, 6, '38'),
+(19, 'Trắng/Xanh', 55, 7, '39'),
+(20, 'Trắng/Đen', 42, 7, '40'),
+(21, 'Trắng/Xanh', 25, 7, '38'),
+(22, 'Xanh Navy', 65, 8, '39'),
+(23, 'Đen', 45, 8, '40'),
+(24, 'Xanh Navy', 30, 8, '38'),
+(25, 'Xanh', 30, 9, '39'),
+(26, 'Đen', 22, 9, '40'),
+(27, 'Xanh', 10, 9, '38'),
+(28, 'Đen', 90, 10, '39'),
+(29, 'Đen', 70, 10, '40'),
+(30, 'Xám', 50, 10, '38'),
+(31, 'Xanh', 100, 11, '39'),
+(32, 'Xanh', 80, 11, '40'),
+(33, 'Đỏ', 60, 11, '38'),
+(34, 'Trắng', 75, 12, '39'),
+(35, 'Đen', 65, 12, '40'),
+(36, 'Trắng', 50, 12, '38');
 
 -- --------------------------------------------------------
 
@@ -180,6 +193,15 @@ CREATE TABLE `orders` (
   `diachi_giaohang` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `orders`
+--
+
+INSERT INTO `orders` (`ma_dh`, `ma_kh`, `tongtien`, `email`, `tongsp`, `trangthai`, `phuongthuc_thanhtoan`, `ngay_dat`, `ngay_giaohang`, `sdt`, `ten_kh`, `diachi_giaohang`) VALUES
+(39, 3, 4500000.00, 'oopssanboy@gmail.com', 1, 'huy', 'ttknh', '2025-11-26', '2025-11-29', 222, 'sad', 'diachi'),
+(40, 3, 4500000.00, 'oopssanboy@gmail.com', 1, 'huy', 'ttknh', '2025-11-26', '2025-11-29', 222, 'sad', 'diachi'),
+(41, 3, 4700000.00, 'oopssanboy@gmail.com', 2, 'daxacnhan', 'ttknh', '2025-11-26', '2025-11-29', 222, 'sad', 'diachi');
+
 -- --------------------------------------------------------
 
 --
@@ -195,6 +217,16 @@ CREATE TABLE `order_item` (
   `loai_mau` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `order_item`
+--
+
+INSERT INTO `order_item` (`ma_sp`, `ma_dh`, `size`, `soluong`, `giasp`, `loai_mau`) VALUES
+(5, 39, 'S', 1, 4500000.00, 'Đen'),
+(5, 40, 'S', 1, 4500000.00, 'Đen'),
+(1, 41, 'L', 1, 2500000.00, 'Đỏ'),
+(2, 41, 'S', 1, 2200000.00, 'Xanh');
+
 -- --------------------------------------------------------
 
 --
@@ -208,26 +240,27 @@ CREATE TABLE `product` (
   `giasp` decimal(18,2) DEFAULT NULL,
   `ma_th` int(11) DEFAULT NULL,
   `link_hinhanh` varchar(255) DEFAULT NULL,
-  `ma_danhmuc` int(11) DEFAULT NULL
+  `ma_danhmuc` int(11) DEFAULT NULL,
+  `phan_loai` varchar(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `product`
 --
 
-INSERT INTO `product` (`ma_sp`, `tensp`, `motasp`, `giasp`, `ma_th`, `link_hinhanh`, `ma_danhmuc`) VALUES
-(1, 'Giày Nike Air Force 1', 'Mẫu giày classic, da thật, màu trắng.', 2500000.00, 1, 'giay_1.png', 1),
-(2, 'Giày Adidas Superstar', 'Thiết kế mũi sò biểu tượng, 3 sọc.', 2200000.00, 2, 'giay_2.png', 1),
-(3, 'Giày Converse Chuck 70', 'Bản nâng cấp của Chuck Taylor, vải canvas dày dặn.', 1800000.00, 3, 'giay_3.png', 2),
-(4, 'Giày Vans Old Skool', 'Giày trượt ván với sọc jazz đặc trưng.', 1600000.00, 4, 'giay_4.png', 1),
-(5, 'Giày Nike Jordan 1 High', 'Huyền thoại bóng rổ, phối màu Chicago.', 4500000.00, 1, 'giay_1.png', 2),
-(6, 'Giày Adidas UltraBoost', 'Giày chạy bộ êm ái với công nghệ Boost.', 3800000.00, 2, 'giay_2.png', 2),
-(7, 'Giày New Balance 550', 'Phong cách bóng rổ cổ điển đang hot trở lại.', 3100000.00, 5, 'giay_3.png', 1),
-(8, 'Giày Puma Suede Classic', 'Chất liệu da lộn cao cấp, phong cách đường phố.', 1900000.00, 6, 'giay_4.png', 1),
-(9, 'Giày Asics Gel-Kayano 28', 'Hỗ trợ chạy bộ tối ưu, công nghệ Gel.', 3400000.00, 7, 'giay_1.png', 2),
-(10, 'Sandal Nike Canyon', 'Sandal đi phượt, trekking, đi nước thoải mái.', 1500000.00, 1, 'giay_2.png', 5),
-(11, 'Dép Adidas Adilette', 'Dép quai ngang, êm ái, thích hợp đi biển.', 800000.00, 2, 'giay_3.png', 5),
-(12, 'Giày Bitis Hunter X', 'Giày \"Made in Vietnam\" nhẹ, bền, đẹp.', 950000.00, 8, 'giay_4.png', 1);
+INSERT INTO `product` (`ma_sp`, `tensp`, `motasp`, `giasp`, `ma_th`, `link_hinhanh`, `ma_danhmuc`, `phan_loai`) VALUES
+(1, 'Giày Nike Air Force 1', 'Mẫu giày classic, da thật, màu trắng.', 2500000.00, 1, 'giay_1.png', 1, 'Nam'),
+(2, 'Giày Adidas Superstar', 'Thiết kế mũi sò biểu tượng, 3 sọc.', 2200000.00, 2, 'giay_2.png', 1, '0'),
+(3, 'Giày Converse Chuck 70', 'Bản nâng cấp của Chuck Taylor, vải canvas dày dặn.', 1800000.00, 3, 'giay_3.png', 2, 'Nữ'),
+(4, 'Giày Vans Old Skool', 'Giày trượt ván với sọc jazz đặc trưng.', 1600000.00, 4, 'giay_4.png', 1, '0'),
+(5, 'Giày Nike Jordan 1 High', 'Huyền thoại bóng rổ, phối màu Chicago.', 4500000.00, 1, 'giay_1.png', 2, '0'),
+(6, 'Giày Adidas UltraBoost', 'Giày chạy bộ êm ái với công nghệ Boost.', 3800000.00, 2, 'giay_2.png', 2, '0'),
+(7, 'Giày New Balance 550', 'Phong cách bóng rổ cổ điển đang hot trở lại.', 3100000.00, 5, 'giay_3.png', 1, '0'),
+(8, 'Giày Puma Suede Classic', 'Chất liệu da lộn cao cấp, phong cách đường phố.', 1900000.00, 6, 'giay_4.png', 1, '0'),
+(9, 'Giày Asics Gel-Kayano 28', 'Hỗ trợ chạy bộ tối ưu, công nghệ Gel.', 3400000.00, 7, 'giay_1.png', 2, '0'),
+(10, 'Sandal Nike Canyon', 'Sandal đi phượt, trekking, đi nước thoải mái.', 1500000.00, 1, 'giay_2.png', 5, '0'),
+(11, 'Dép Adidas Adilette', 'Dép quai ngang, êm ái, thích hợp đi biển.', 800000.00, 2, 'giay_3.png', 5, '0'),
+(12, 'Giày Bitis Hunter X', 'Giày \"Made in Vietnam\" nhẹ, bền, đẹp.', 950000.00, 8, 'giay_4.png', 1, '0');
 
 -- --------------------------------------------------------
 
@@ -250,12 +283,19 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`ma_kh`, `ten_kh`, `email`, `sdt`, `username`, `password`, `dia_chi`) VALUES
-(3, 'Huỳnh Ngọc Quân', 'oopssanboy@gmail.com', '0356789231', 'quan', 'root', '154/33 Âu Dương Lân, Phường 4, Quận 8, Tp HCM'),
-(4, NULL, NULL, NULL, 'thuong', 'root', NULL);
+(3, 'Nguyễn Minh Khoa', 'oopssanboy@gmail.com', '222', 'ngocquan', 'root', '180 Cao lỗ'),
+(4, NULL, NULL, NULL, 'thuong', 'root', NULL),
+(5, NULL, NULL, NULL, 'loi', '1', NULL);
 
 --
 -- Chỉ mục cho các bảng đã đổ
 --
+
+--
+-- Chỉ mục cho bảng `admin`
+--
+ALTER TABLE `admin`
+  ADD PRIMARY KEY (`ma_ad`);
 
 --
 -- Chỉ mục cho bảng `brand`
@@ -317,22 +357,34 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT cho bảng `admin`
+--
+ALTER TABLE `admin`
+  MODIFY `ma_ad` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT cho bảng `cart`
 --
 ALTER TABLE `cart`
-  MODIFY `ma_cart` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `ma_cart` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
+
+--
+-- AUTO_INCREMENT cho bảng `category`
+--
+ALTER TABLE `category`
+  MODIFY `ma_danhmuc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT cho bảng `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `ma_dh` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `ma_dh` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
-  MODIFY `ma_kh` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `ma_kh` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Các ràng buộc cho các bảng đã đổ

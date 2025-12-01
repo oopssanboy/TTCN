@@ -22,7 +22,51 @@ if($_SERVER['REQUEST_METHOD'] =='POST' && isset($_POST['ma_sp'])){
     $cart->del($ma_cart);
     header("location:../views/client/cart/cart.php");
     exit;
-}else if($_SERVER['REQUEST_METHOD'] =='POST' && $_GET['action']=='thanhtoan'){
+}
+else if (isset($_GET['action']) && $_GET['action'] == 'update_qty') {
+    $ma_cart = $_GET['ma_cart'];
+    $type = $_GET['type']; 
+    
+    $cart = new Cart();
+    $dacdiem_sp = new Dacdiem_sp();
+    
+    $cart_item = $cart->getByid($ma_cart);
+    
+    if ($cart_item) {
+        $current_item = $cart_item[0];
+        $current_qty = $current_item['soluong'];
+        $new_qty = $current_qty;
+        
+        if ($type == 'increase') {
+            $info_product = $dacdiem_sp->getAll_byid_sp($current_item['ma_sp']);
+            $tonkho = 0;
+            foreach ($info_product as $pr) {
+                if ($current_item['size'] == $pr['size'] && $current_item['loai_mau'] == $pr['loai_mau']) {
+                    $tonkho = $pr['soluong_tonkho'];
+                    break;
+                }
+            }
+
+            if ($current_qty < $tonkho) {
+                $new_qty++;
+            } else {
+                // Tùy chọn: Thông báo hết hàng (đơn giản là không tăng nữa)
+            }
+            
+        } elseif ($type == 'decrease') {
+            if ($current_qty > 1) {
+                $new_qty--;
+            }
+        }
+        if ($new_qty != $current_qty) {
+            $cart->update_soluong($ma_cart, $new_qty);
+        }
+    }
+    header("location:../views/client/cart/cart.php");
+    exit;
+}
+
+else if($_SERVER['REQUEST_METHOD'] =='POST' && $_GET['action']=='thanhtoan'){
     $ma_kh =$_POST['ma_kh'];
     $ten_kh =$_POST['ten_kh'];
     $tongtien =$_POST['tongtien'];

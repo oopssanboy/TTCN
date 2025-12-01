@@ -17,7 +17,7 @@ require_once 'autoload.php';
             $product = new Giay();
             $list_product = $product->getAll();
         ?>
-        <div class="cartegory_right_content row">
+        <div class="cartegory_right_content " >
             <?php
                 if (count($list_product) > 0):
                     foreach ($list_product as $sp){

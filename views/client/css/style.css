@@ -13,9 +13,15 @@ a{
 .row{
     display: flex;
     flex-wrap: wrap;
+   
 }
 li{
     list-style: none;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 .banner_km{
     height: 700px;
@@ -41,7 +47,29 @@ li{
     height: 140px;
     
 }
+@media (max-width: 1024px) {
+    .banner_km {
+        height: 400px;
+        margin: 30px 20px;
+    }
+}
 
+@media (max-width: 768px) {
+    .banner_km {
+        height: auto;
+        min-height: 200px;
+        margin: 20px 15px;
+        border-radius: 15px;
+    }
+    .banner_km img {
+        border-radius: 15px;
+    }
+    .banner_spm img {
+        width: 100%;
+        height: auto;
+        padding: 0 10px;
+    }
+}
 
 
 

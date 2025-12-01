@@ -5,7 +5,8 @@ if (!isset($_SESSION['user_login'])){
             exit;
          }
 require_once __DIR__ . '/../../../autoload.php';
-
+$user = new User();
+$user_info = $user->get_user_byid($_SESSION['user_info'][0]['ma_kh'])[0];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,6 +25,9 @@ require_once __DIR__ . '/../../../autoload.php';
                 <li><div class="left_top row">
                         <img src="/images/logo_user.png" alt="">
                         <h3><?php echo $_SESSION['user_info'][0]['username'] ?></h3>
+                        <form method="POST" action="logout.php" >
+                    <button type="submit"  >Đăng xuất</button>
+                    </form>
                     </div>
                 </li>
                 <li><div class="left_content">
@@ -32,9 +36,7 @@ require_once __DIR__ . '/../../../autoload.php';
                     <a href="quanly_taikhoan.php?type=change_info">Thay đổi thông tin tài khoản</a>
                     <a href="quanly_taikhoan.php?type=xem_donhang">Xem đơn hàng của bạn</a>
                     <a href="quanly_taikhoan.php?type=change_pass">Đổi mật khẩu</a>
-                    <form method="POST" action="logout.php" >
-                    <button type="submit"  >Đăng xuất</button>
-                    </form>
+                    
                     </div>
                 </li>
                     
@@ -95,7 +97,12 @@ require_once __DIR__ . '/../../../autoload.php';
                                         <?php
                                         }
                                         ?>
-                                    <td class="a_del"><a href="/controler/ql_taikhoan_client_controler.php?action=delete&ma_dh=<?php echo $oder['ma_dh'] ?>&trangthai=<?php echo $oder['trangthai'] ?>">Hủy</a></td>
+                                    
+                                    <td>
+                                        
+                                        <a href="quanly_taikhoan.php?type=xem_chitiet&ma_dh=<?php echo $oder['ma_dh']; ?>" class="btn-view">Xem</a>
+                                        <a href="/controler/ql_taikhoan_client_controler.php?action=delete&ma_dh=<?php echo $oder['ma_dh'] ?>&trangthai=<?php echo $oder['trangthai'] ?>" onclick="return confirm('Bạn chắc chắn muốn hủy đơn?');" class="a_del">Hủy</a>
+                                    </td>
                                 </tr>
                         <?php
                         }
@@ -107,16 +114,71 @@ require_once __DIR__ . '/../../../autoload.php';
                     </div>
                      <?php
                      break;
+                case 'xem_chitiet':
+                    $ma_dh = $_GET['ma_dh'];
+                    $order_item = new Order_item();
+                    $items = $order_item->getAll_orderitem_info_byid($ma_dh);
+                    $order_model = new Order();
+                    $order_info = $order_model->getByid($ma_dh);
+                    ?>
+                    <div class="right">
+                        <h1>Chi tiết đơn hàng #<?php echo $ma_dh; ?></h1>
+                        
+                
+                        
+
+                        <div class="right_item table-responsive">
+                            <table>
+                                <tr class="tittle_table">
+                                    <th>Hình ảnh</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Giá</th>
+                                    <th>SL</th>
+                                    <th>Size</th>
+                                    <th>Màu</th>
+                                </tr>
+                                <?php
+                                if (isset($items) && count($items) > 0) {
+                                    foreach($items as $item){
+                                        echo '<tr>
+                                            <td><img src="/images/' . $item['link_hinhanh'] . '" style="width: 80px; height: 80px; border-radius: 8px; object-fit: cover;"></td>
+                                            <td>' . $item['tensp'] . '</td>
+                                            <td>' . number_format($item['giasp']) . '<sup>đ</sup></td>
+                                            <td>' . $item['soluong'] . '</td>
+                                            <td>' . $item['size'] . '</td>
+                                            <td>' . $item['loai_mau'] . '</td>
+                                        </tr>';        
+                                    }
+                                }
+                                ?>
+                                <tr>
+                                    <td colspan="5" style="text-align: right; font-weight: bold;">Tổng tiền:</td>
+                                    <td style="color: red; font-weight: bold; font-size: 18px;"><?php echo number_format($order_info[0]['tongtien']); ?><sup>đ</sup></td>
+                                </tr>
+                            </table>
+                            
+                        </div>
+                        <div class="order-info-box">
+                            <p><strong>Người nhận:</strong> <?php echo $order_info[0]['ten_kh']; ?></p>
+                            <p><strong>SĐT:</strong> <?php echo $order_info[0]['sdt']; ?></p>
+                            <p><strong>Địa chỉ:</strong> <?php echo $order_info[0]['diachi_giaohang']; ?></p>
+                            <p><strong>Thanh toán:</strong> <?php echo $order_info[0]['phuongthuc_thanhtoan']; ?></p>
+                            <a href="quanly_taikhoan.php?type=xem_donhang" class="btn-back">Quay lại</a>
+                        </div>
+                        
+                    </div>
+                    <?php
+                    break;
                 case 'change_pass': 
                     ?>
                     <div class="right">
                     <h1>Mật khẩu</h1>
                     <form action="/controler/ql_taikhoan_client_controler.php?method=change_pass" method="POST">
                         <div class="right_input">
-                            <p>Chọn mật khẩu mạnh và không sử dụng lại mật khẩu cho các tài khoản khác.</p>
-                            <label >Password:</label><br>
+                            <p>Chọn mật khẩu mạnh và không sử dụng lại mật khẩu cho các tài khoản khác.</p><br>
+                            <label >Password:</label><br><br>
                             <input type="password" name="pass_new" placeholder="Nhập mật khẩu mới" required><br>
-                            <label >Confirm password:</label><br>
+                            <label >Confirm password:</label><br><br>
                             <input type="password" name="pass_confirm" placeholder="Xác nhận mật khẩu" required><br>
                             
                             <button type="submit">Đổi mật khẩu</button>
@@ -132,10 +194,10 @@ require_once __DIR__ . '/../../../autoload.php';
             else { ?>
                 <div class="right">
                     <h1>Thông tin tài khoản</h1>
-                    <p>Tên người dùng: <?php echo $_SESSION['user_info'][0]['ten_kh'] ?></p>
-                    <p>Email: <?php echo $_SESSION['user_info'][0]['email'] ?></p>
-                    <p>Số điện thoại: <?php echo $_SESSION['user_info'][0]['sdt'] ?></p>
-                    <p>Địa chỉ: <?php echo $_SESSION['user_info'][0]['dia_chi'] ?></p>
+                    <p>Tên người dùng: <?php echo $user_info['ten_kh'] ?></p>
+                    <p>Email: <?php echo $user_info['email'] ?></p>
+                    <p>Số điện thoại: <?php echo $user_info['sdt'] ?></p>
+                    <p>Địa chỉ: <?php echo $user_info['dia_chi'] ?></p>
                     </div>
                     <?php
             }

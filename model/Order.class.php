@@ -1,7 +1,7 @@
 <?php
 class Order extends DB{
     public function getAll(){
-        $sql="select * from orders";
+        $sql="select * from orders order by ma_dh desc";
         return $this->select($sql);
     }
     public function getByid($id)
@@ -11,7 +11,7 @@ class Order extends DB{
     }
      public function getAll_Byid_kh($ma_kh)
     {
-        $sql="select * from orders where ma_kh = $ma_kh";
+        $sql="select * from orders where ma_kh = $ma_kh order by ma_dh desc";
         return $this->select($sql);
     }
     public function getAllcart_info_byid($id)

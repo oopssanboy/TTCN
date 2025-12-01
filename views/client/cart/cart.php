@@ -43,17 +43,23 @@
                             $sum_product+= $cart['soluong'];
                         ?>
                             <div class="cart_row">
-                            <a href="" class="item_cart">
-                        <img src="/images/<?php echo $cart['link_hinhanh'] ?>"alt="">
-                        <div class="cart_left_item_info">
+                            <div class="item_cart">
+                            <img src="/images/<?php echo $cart['link_hinhanh'] ?>"alt="">
+                            <div class="cart_left_item_info">
                             <p><?php echo $cart['tensp']; ?></p>
                             <p>Mô tả: <?php echo $cart['motasp']; ?></p>
                             <p>Giá: <?php echo $cart['giasp']; ?><sup>đ</sup></p>
                             <p>Màu: <?php echo $cart['loai_mau']; ?></p>
                             <p>Size: <?php echo $cart['size']; ?></p>
-                            <p>Số lượng: <?php echo $cart['soluong']; ?></p>
+                            <div class="left_soluong">
+                            <p>Số lượng: 
+                                <a href="/controler/giohangcontroler.php?action=update_qty&ma_cart=<?php echo $cart['ma_cart']; ?>&type=decrease">&#9866;</a>
+                                <?php echo $cart['soluong']; ?>
+                                <a href="/controler/giohangcontroler.php?action=update_qty&ma_cart=<?php echo $cart['ma_cart']; ?>&type=increase">&#10010;</a>
+                            </p>
+                            </div>
                         </div>
-                        </a>
+                        </div>
                         <div class="cart_left_button">
                             <a href="/controler/giohangcontroler.php?ma_cart=<?php echo $cart['ma_cart']; ?>&action=delete" >Delete</a>
                         </div>

@@ -1,12 +1,19 @@
+* {
+    box-sizing: border-box;
+}
 .product{
-    padding: 100px 100px;
+    padding: 50px 5%;
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
 
 }
 .product_top{
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     background-color: #3f3d3d69;
     border: 1px solid black;
     border-radius: 16px;
+    
 }
 .product_top p{
     margin: 0 12px;
@@ -19,7 +26,7 @@
 }
 .product_content_left_big_img {
     width: 80%;
-    padding-right: 20px;
+    padding-right: 15px;
     object-fit: cover;
     
 }
@@ -36,67 +43,81 @@
     width: 100%;
     border: 1px solid black;
     border-radius: 16px;
+    margin-bottom: 3px;
+    
 }
 
 .product_content_right{
     width: 50%;
-    padding-left: 70px ;
+    padding-left: 30px ;
     
 }
 .product_content_right p{
     margin: 10px;
 }
 .product_content_right_product_name h1{
-    font-size: 35px;
+    font-size: 32px;
+    margin-top: 0;
+    line-height: 1.2;
 }
 .product_content_right_product_name p{
-    color: #3f3d3d;
-    font-size: 18px;
+    color: #666;
+    margin-bottom: 15px;
 }
 .product_content_right_product_price{
-    margin: 12px 0;
-    font-size: 20px;
+    font-size: 26px;
     font-weight: bold;
+    color: #d0011b;
+    margin: 15px 0;
+}
+.size{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 20px 0;
 }
 .size span{
-    height: 30px;
-    width: 60px;
-    display: inline-block;
-    padding: 3px 6px;
-    border: 1px solid #5c5656;
-    margin: 12px 10px 12px 0;
-    font-size: 16px;
-    font-weight: bold;
+    border: 1px solid #ccc;
+    padding: 5px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
     cursor: pointer;
-    text-align: center;
-    align-content: center;
-    
-    border-radius: 16px;
+    font-weight: bold;
+    font-size: 14px;
+}
+.size span:hover {
+    background-color: #f0f0f0;
+    border-color: #000;
 }
 .quantity{
     display: flex;
-    margin-bottom: 20px;
     align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
 }
 .quantity input{
     width: 50px;
-    height: 40px;
-    padding-left: 3px;
-    border: 1px solid black;
-    border-radius: 8px;
-    font-size: 20px;
+    height: 35px;
     text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
 }
 .product_content_right_product_button button{
-    width: 150px;
+    width: 250px;
     height: 50px;
-    display: block;
-    margin: 20px 0 12px;
+    background: #fff;
+    border: 2px solid #333;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
     display: flex;
-    justify-content: space-evenly;
     align-items: center;
-    border: 2px solid black;
-    border-radius: 16px;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 .product_content_right_product_button:hover button{
     background-color: #3f3d3d;
@@ -113,4 +134,60 @@
 .product_content_right_product_size input{
     transform: scale(1.5);
      margin-right: 8px;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    .product {
+        padding: 30px 2%; 
+    }
+    .product_content_right_product_name h1 {
+        font-size: 22px; 
+    }
+    .product_content_right_product_price {
+        font-size: 20px;
+    }
+    .product_content_left {
+        padding-right: 10px;
+    }
+    .product_content_right {
+        padding-left: 15px;
+    }
+    .product_content_right_product_button button {
+        font-size: 14px;
+    } 
+}
+@media (max-width: 767px) {
+    .product_content {
+        flex-direction: column; 
+    }
+    .product_content_left {
+        width: 100%; 
+        flex-direction: column;
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+    .product_content_left_big_img {
+        width: 100%;
+        padding-right: 0;
+        margin-bottom: 10px; 
+    }
+    .product_content_left_small_img {
+        width: 100%; 
+        display: inline-flex; 
+        justify-content: space-between; 
+        gap: 8px; 
+    }
+    .product_content_left_small_img img {
+        width: calc(25% - 6px); 
+        aspect-ratio: 1/1;
+    }
+    .product_content_right {
+        width: 100%;
+        padding-left: 0; 
+    }
+    .product_content_right_product_name h1 {
+        font-size: 24px;
+    }
+    .product_content_right_product_button button {
+        width: 100%; 
+    }
 }

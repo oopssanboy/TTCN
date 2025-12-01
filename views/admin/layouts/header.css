@@ -2,48 +2,87 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: #f4f6f9; 
+    background-color: #f4f6f9;
     color: #333;
+}
+
+.header-admin {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
 }
 
 h1 {
     text-align: center;
-    margin: 20px 0;
+    padding: 20px 0;
+    margin: 0;
     color: #2c3e50;
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-size: 24px;
+    border-bottom: 1px solid #eee;
 }
 
 nav {
-    background-color: #343a40; /* Màu nền tối cho menu */
-    text-align: center; /* Canh giữa các menu item */
-    padding: 15px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Đổ bóng nhẹ */
+    background-color: #343a40;
+    padding: 0;
 }
 
-/* 4. Các liên kết trong menu */
+.nav-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 nav a {
-    text-decoration: none; /* Bỏ gạch chân */
-    color: #ffffff; /* Chữ màu trắng */
-    padding: 10px 20px;
-    margin: 0 5px;
-    border-radius: 4px; /* Bo tròn góc nhẹ */
-    transition: all 0.3s ease; /* Hiệu ứng chuyển đổi mượt mà */
+    display: block;
+    text-decoration: none;
+    color: #ffffff;
+    padding: 15px 20px;
     font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
 }
 
-/* 5. Hiệu ứng khi di chuột vào menu (Hover) */
 nav a:hover {
-    background-color: #17a2b8; /* Màu xanh nổi bật khi hover */
+    background-color: #17a2b8;
     color: white;
-    transform: translateY(-2px); /* Nhấc nhẹ nút lên */
+    border-bottom: 3px solid #fff;
 }
 
-/* (Tùy chọn) Active state - giả lập nút đang chọn */
 nav a:active {
     background-color: #138496;
+}
+
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 20px;
+        padding: 15px 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-list a {
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+        padding: 12px;
+    }
+
+    .nav-list a:hover {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transform: none;
+        padding-left: 30px;
+    }
 }

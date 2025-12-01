@@ -29,6 +29,10 @@ class Cart extends DB{
         $sql="delete from cart WHERE ma_cart=$ma_cart";
         return $this->delete($sql);
     }
-    
+    public function update_soluong($ma_cart, $soluong_moi)
+    {
+    $sql = "UPDATE cart SET soluong = '$soluong_moi' WHERE ma_cart = '$ma_cart'";
+    return $this->update($sql);
+    }
 }
 ?>

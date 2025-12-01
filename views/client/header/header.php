@@ -23,13 +23,13 @@ if (!isset($_SESSION)) session_start();
                         $category= new Category();
                         $list_ct = $category->getAll_dm();
                     ?>
-                <li><a href="">DANH MỤC</a>
+                <li><p href="">DANH MỤC</p>
                     <ul class="sub_menu">
                         <?php
                             if(count($list_ct) > 0):
                                 foreach($list_ct as $cat){
                         ?>
-                            <li><a href="/views/client/cartegory/cartegory.php?method=show_danhmuc&ma_danhmuc=<?php echo $cat['ma_danhmuc']?>"><?php echo $cat['ten_danhmuc']?> </a></li> 
+                            <li><a href="/views/client/cartegory/cartegory.php?method=show_danhmuc&ma_danhmuc=<?php echo $cat['ma_danhmuc']?>">Giày <?php echo $cat['ten_danhmuc']?> </a></li> 
                         <?php
                             }
                         else:
@@ -47,20 +47,26 @@ if (!isset($_SESSION)) session_start();
             </div>
             <div class="others">
                 <li class="search">
-                    <input type="text" placeholder="Tìm kiếm"> <a href=""><img src="/images/logo_search.png" alt=""></a>
+                    <form action="/views/client/cartegory/cartegory.php" method="GET" style="display: flex; align-items: center;">
+        
+                <input type="text" name="keyword" placeholder="Tìm kiếm..." value="<?php echo isset($_GET['keyword']) ? $_GET['keyword'] : ''; ?>">       
+                    <button type="submit" style="border: none; background: none; cursor: pointer;">
+                        <img src="/images/logo_search.png" alt="Search">
+                    </button>       
+                   </form>
                 </li>
-                <?php
-                    if (!isset($_SESSION)) session_start();
-                    if (!isset($_SESSION['admin_login']) && !isset($_SESSION['user_login'])){
-                        echo '<li><a href="/views/client/auth/login.html"><img src="/images/logo_user.png"></a></li>';
-                    }else {
-                        echo '<li><a href="/views/client/auth/quanly_taikhoan.php"><img src="/images/logo_user.png"></a></li>';
-                    }
-                ?>
-                 
-                 <li><a href="/views/client/cart/cart.php"><img src="/images/logo_giohang.png"></a></li>
+        <?php
+            if (!isset($_SESSION)) session_start();
+            if (!isset($_SESSION['admin_login']) && !isset($_SESSION['user_login'])){
+                echo '<li><a href="/views/client/auth/login.html"><img src="/images/logo_user.png"></a></li>';
+            }else {
+                echo '<li><a href="/views/client/auth/quanly_taikhoan.php"><img src="/images/logo_user.png"></a></li>';
+            }
+        ?>
+                <li><a href="/views/client/cart/cart.php"><img src="/images/logo_giohang.png"></a></li>
             </div>
-            
+               
     </header>
-</body>
+    </body>
 </html>
+      

@@ -15,10 +15,10 @@
                 <li><a href="/views/client/lienhe/lienhe.php">Liên hệ</a></li>
                 <li><a href="">Tuyển dụng</a></li>
                 <li><a href="/views/client/gioithieu/gioithieu.php">Giới thiệu</a></li>
-                <li>
-                    <a href="" ><img src="images/logo_shoppe.png" alt=""></a>
-                    <a href="" ><img src="images/logo_insta.png" alt=""></a>
-                    <a href="https://www.tiktok.com/@oopssanboy" ><img src="images/logo_tiktok.png" alt=""></a>
+                <li class="tk row">
+                    <a href="" ><img src="/images/logo_shoppe.png" alt=""></a>
+                    <a href="" ><img src="/images/logo_insta.png" alt=""></a>
+                    <a href="https://www.tiktok.com/@oopssanboy" ><img src="/images/logo_tiktok.png" alt=""></a>
                 </li>
             </div>
         <div class="footer_conter">
